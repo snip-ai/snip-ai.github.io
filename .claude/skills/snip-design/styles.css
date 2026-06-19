@@ -1,0 +1,11 @@
+/* ============================================================
+   snip — Design System entry point
+   Consumers link THIS file only. Imports below reach every
+   token and webfont in the system. Keep this file as @import
+   lines only — declare rules in the token files.
+   ============================================================ */
+
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");

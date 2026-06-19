@@ -1,0 +1,45 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Terminal Accents" subtitle="ANSI-style accents for CLI dashboards" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--ink-900); font-family: var(--font-mono); }
+  .row { display: flex; gap: 14px; }
+  .sw { flex: 1; padding: 14px; border-radius: var(--radius-sm); background: var(--ink-800); border: 1px solid var(--ink-700); display: flex; flex-direction: column; gap: 8px; }
+  .chip { height: 26px; border-radius: var(--radius-xs); }
+  .name { font-size: 11px; font-weight: 600; }
+  .hex { font-size: 10px; color: var(--slate-300); }
+  .bar { font-size: 13px; letter-spacing: -1px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="sw">
+    <div class="chip" style="background:var(--term-green)"></div>
+    <span class="name" style="color:var(--term-green)">term-green</span>
+    <span class="hex">#4ECB71 · savings</span>
+    <span class="bar" style="color:var(--term-green)">███████░░░</span>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:var(--term-amber)"></div>
+    <span class="name" style="color:var(--term-amber)">term-amber</span>
+    <span class="hex">#E5B95A · warn</span>
+    <span class="bar" style="color:var(--term-amber)">█████░░░░░</span>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:var(--term-cyan)"></div>
+    <span class="name" style="color:var(--term-cyan)">term-cyan</span>
+    <span class="hex">#5FB8C9 · info</span>
+    <span class="bar" style="color:var(--term-cyan)">████████░░</span>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:var(--term-violet)"></div>
+    <span class="name" style="color:var(--term-violet)">term-violet</span>
+    <span class="hex">#9A8CE0 · trend</span>
+    <span class="bar" style="color:var(--term-violet)">▁▃▅▇</span>
+  </div>
+</div>
+</body>
+</html>

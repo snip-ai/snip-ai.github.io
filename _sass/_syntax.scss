@@ -1,0 +1,47 @@
+// ============================================================
+//  Syntax highlighting — Rouge tokens on a dark terminal block
+//  Mirrors the .terminal aesthetic so fenced code in docs reads
+//  like snip's own output.
+// ============================================================
+
+.highlight, .highlighter-rouge .highlight {
+  background: var(--surface-terminal);
+  border: 1px solid var(--ink-700);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin: var(--space-5) 0;
+}
+
+div.highlight > pre,
+figure.highlight > pre,
+pre.highlight {
+  margin: 0;
+  padding: var(--space-5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-mono);
+  color: var(--mist-50);
+  background: transparent;
+}
+
+// Rouge token colors (terminal palette)
+.highlight {
+  .c, .cm, .c1, .cs, .cd { color: var(--slate-400); font-style: italic; } // comments
+  .k, .kd, .kn, .kp, .kr, .kt { color: var(--term-cyan); }                // keywords
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .dl { color: var(--term-green); } // strings
+  .n, .na, .nb, .nc, .nd, .ne, .nf, .nl, .nn, .nx, .nt, .nv { color: var(--mist-50); }    // names
+  .nt { color: var(--red-300); }   // HTML/YAML tags
+  .nf, .fm { color: var(--term-violet); }  // functions
+  .m, .mi, .mf, .mh, .mo, .il { color: var(--term-amber); } // numbers
+  .o, .ow { color: var(--slate-300); }     // operators
+  .p, .pi { color: var(--slate-300); }     // punctuation
+  .gd { color: var(--red-300); }           // diff deleted
+  .gi { color: var(--term-green); }        // diff inserted
+  .err { color: var(--red-400); }
+  .gp { color: var(--red-300); }           // shell prompt
+}
+
+// inline highlight inside prose tables shouldn't get the dark block
+.prose :not(pre) > code { background: var(--surface-sunken); }

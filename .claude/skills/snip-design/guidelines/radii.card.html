@@ -1,0 +1,26 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Radii" subtitle="Small & square — a CLI brand" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 22px 26px; background: var(--surface-page); font-family: var(--font-mono); }
+  .row { display: flex; gap: 20px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .sq { width: 76px; height: 60px; background: var(--mist-50); border: 1.5px solid var(--red-500); }
+  .lbl { font-size: 11px; font-weight: 600; color: var(--text-strong); }
+  .px { font-size: 10px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="item"><div class="sq" style="border-radius:var(--radius-xs)"></div><span class="lbl">xs</span><span class="px">3px</span></div>
+  <div class="item"><div class="sq" style="border-radius:var(--radius-sm)"></div><span class="lbl">sm</span><span class="px">5px</span></div>
+  <div class="item"><div class="sq" style="border-radius:var(--radius-md)"></div><span class="lbl">md</span><span class="px">8px</span></div>
+  <div class="item"><div class="sq" style="border-radius:var(--radius-lg)"></div><span class="lbl">lg</span><span class="px">12px</span></div>
+  <div class="item"><div class="sq" style="border-radius:var(--radius-xl)"></div><span class="lbl">xl</span><span class="px">18px</span></div>
+  <div class="item"><div class="sq" style="border-radius:var(--radius-pill);width:60px"></div><span class="lbl">pill</span><span class="px">999</span></div>
+</div>
+</body>
+</html>

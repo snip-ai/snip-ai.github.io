@@ -1,0 +1,21 @@
+# Headline metrics for the landing page (sourced from docs/BENCHMARKS.md).
+- value: "29"
+  label: Languages — Read
+  note: tree-sitter · Edit-safe
+  bar: 100
+  accent: false
+- value: "&lt;15ms"
+  label: Hot-path budget
+  note: no SQLite/tiktoken on path
+  bar: 0
+  accent: false
+- value: "~80%"
+  label: Grep / find reduction
+  note: structural rewrite
+  bar: 80
+  accent: false
+- value: "NET"
+  label: Savings accounting
+  note: input saved − induced cost
+  bar: 0
+  accent: true

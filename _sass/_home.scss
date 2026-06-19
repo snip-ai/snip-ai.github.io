@@ -1,0 +1,87 @@
+// ============================================================
+//  Home / landing page
+// ============================================================
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-9) 0 var(--space-8);
+}
+.hero__badges { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); }
+.hero h1 {
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+.hero h1 .accent { color: var(--red-500); }
+.hero__lead {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--text-body);
+  margin: var(--space-5) 0 var(--space-5);
+  max-width: 500px;
+}
+.hero__install { max-width: 460px; margin-bottom: var(--space-5); }
+.hero__cta { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+.section { padding: var(--space-2) 0 var(--space-8); }
+.section__head { margin-bottom: var(--space-6); }
+.section__head h2 { font-size: var(--text-2xl); margin: 0; }
+.section__intro {
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--text-body);
+  max-width: 620px;
+  margin: var(--space-4) 0 0;
+}
+
+// before / after
+.beforeafter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+.ba__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.ba__label { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted); }
+
+// stats
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+// surfaces
+.surface-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.surface__head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.surface__name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.surface__desc { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--text-body); margin: 0; }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hero h1 { font-size: var(--text-3xl); }
+  .beforeafter, .surface-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}

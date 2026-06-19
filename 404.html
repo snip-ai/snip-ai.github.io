@@ -1,0 +1,17 @@
+---
+layout: default
+permalink: /404.html
+sitemap: false
+---
+<div class="container" style="padding: var(--space-10) 0; text-align: center;">
+  <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="72" height="72" style="image-rendering: pixelated; margin: 0 auto var(--space-5);">
+  <div class="eyebrow" style="justify-content:center;">Error 404</div>
+  <h1 style="font-size: var(--text-3xl);">This page got snipped.</h1>
+  <p style="color: var(--text-body); max-width: 460px; margin: 0 auto var(--space-6);">
+    The page you're after isn't here — maybe it was compacted a little too hard.
+  </p>
+  <div style="display:flex; gap: var(--space-3); justify-content:center;">
+    <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back home</a>
+    <a class="btn btn--outline" href="{{ '/docs/installation/' | relative_url }}">Read the docs</a>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+/* ============================================================
+   snip — Typography tokens
+   Space Grotesk (display) · IBM Plex Sans (body) ·
+   JetBrains Mono (terminal/code, the brand's native voice).
+   Fonts loaded from Google Fonts in fonts.css.
+   ============================================================ */
+
+:root {
+  /* --- Families ----------------------------------------- */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- Type scale (1.250 major-third, 16px base) -------- */
+  --text-xs:   0.75rem;   /* 12 — captions, badges */
+  --text-sm:   0.875rem;  /* 14 — fine print, table cells */
+  --text-base: 1rem;      /* 16 — body */
+  --text-md:   1.125rem;  /* 18 — lead paragraph */
+  --text-lg:   1.375rem;  /* 22 — h4 / card titles */
+  --text-xl:   1.75rem;   /* 28 — h3 */
+  --text-2xl:  2.25rem;   /* 36 — h2 */
+  --text-3xl:  3rem;      /* 48 — h1 */
+  --text-4xl:  4rem;      /* 64 — hero */
+  --text-5xl:  5.25rem;   /* 84 — display hero */
+
+  /* --- Weights ------------------------------------------ */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* --- Line heights ------------------------------------- */
+  --leading-tight:   1.05;  /* display */
+  --leading-snug:    1.2;   /* headings */
+  --leading-normal:  1.5;   /* body */
+  --leading-relaxed: 1.65;  /* long-form docs */
+  --leading-mono:    1.55;  /* terminal blocks */
+
+  /* --- Letter spacing ----------------------------------- */
+  --tracking-tight:   -0.02em;  /* display headings */
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-caps:    0.12em;   /* eyebrow / overline labels */
+}

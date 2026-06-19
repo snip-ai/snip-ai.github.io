@@ -1,0 +1,13 @@
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
+Gemfile.lock
+node_modules/
+*.gem
+.DS_Store
+
+# Local Claude Code settings (personal — not shared)
+.claude/settings.local.json

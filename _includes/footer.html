@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="site-footer__grid">
+    <div>
+      <div class="brand">
+        <img class="brand__logo" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="32" height="32" style="width:32px;height:32px">
+        <span class="brand__name">snip<span class="cursor">_</span></span>
+      </div>
+      <p class="site-footer__blurb">unified token/context optimizer<br>for Claude Code · zero markdown injected.</p>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col__title">Docs</div>
+      <div class="footer-col__links">
+        <a href="{{ '/docs/installation/' | relative_url }}">Installation</a>
+        <a href="{{ '/docs/slash-commands/' | relative_url }}">Slash-commands</a>
+        <a href="{{ '/docs/read/' | relative_url }}">Surfaces</a>
+        <a href="{{ '/docs/configuration/' | relative_url }}">Configuration</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col__title">Project</div>
+      <div class="footer-col__links">
+        <a href="{{ site.github_repo_url }}">GitHub</a>
+        <a href="{{ site.github_repo_url }}/releases">Releases</a>
+        <a href="{{ site.github_repo_url }}/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="{{ site.github_repo_url }}/blob/main/LICENSE">License ({{ site.license }})</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col__title">Community</div>
+      <div class="footer-col__links">
+        <a href="{{ site.github_repo_url }}/discussions">Discussions</a>
+        <a href="{{ site.github_repo_url }}/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="{{ site.github_repo_url }}/blob/main/SECURITY.md">Security</a>
+        <a href="{{ site.github_repo_url }}/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bar">
+    <div>
+      <span>{{ site.license }} © {{ 'now' | date: "%Y" }} snip-ai</span>
+      <span>Built in Rust · for Claude Code</span>
+    </div>
+  </div>
+</footer>

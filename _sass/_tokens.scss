@@ -1,0 +1,134 @@
+// ============================================================
+//  snip — design tokens  (ported from the snip design system)
+//  Exposed as CSS custom properties so templates/markup can use
+//  them directly. Palette = the pixel-crab logo: crab red + slate.
+// ============================================================
+
+:root {
+  // --- Brand: crab red ----------------------------------
+  --red-50:  #FFF1EE;
+  --red-100: #FFE0DB;
+  --red-200: #FFC2B8;
+  --red-300: #FF7D6E;
+  --red-400: #FF5A4C;
+  --red-500: #E5392E;   // PRIMARY
+  --red-600: #B3271D;
+  --red-700: #8F1D15;
+  --red-900: #5E130E;
+
+  // --- Neutral: slate / ink -----------------------------
+  --ink-900: #14181B;
+  --ink-800: #1E2327;
+  --ink-700: #2A3138;
+  --ink-600: #3A434C;
+  --slate-500: #566270;
+  --slate-400: #6F7D8C;
+  --slate-300: #A7B4C2;
+  --slate-200: #C9D3DD;
+  --slate-100: #E3EAF1;
+  --mist-50:  #EEF3F8;
+  --paper:    #FBFCFD;
+  --white:    #FFFFFF;
+
+  // --- Terminal / ANSI accents --------------------------
+  --term-green: #4ECB71;
+  --term-amber: #E5B95A;
+  --term-cyan:  #5FB8C9;
+  --term-violet:#9A8CE0;
+
+  // --- Semantic: surfaces -------------------------------
+  --surface-page:     var(--paper);
+  --surface-raised:   var(--white);
+  --surface-sunken:   var(--mist-50);
+  --surface-card:     var(--white);
+  --surface-terminal: var(--ink-800);
+  --surface-inverse:  var(--ink-900);
+
+  // --- Semantic: text -----------------------------------
+  --text-strong:  var(--ink-900);
+  --text-body:    var(--slate-500);
+  --text-muted:   var(--slate-400);
+  --text-faint:   var(--slate-300);
+  --text-on-dark: var(--mist-50);
+  --text-accent:  var(--red-500);
+  --text-link:    var(--red-600);
+
+  // --- Semantic: borders --------------------------------
+  --border-subtle:  var(--slate-100);
+  --border-default: var(--slate-200);
+  --border-strong:  var(--slate-300);
+  --border-dark:    var(--ink-600);
+
+  // --- Interactive --------------------------------------
+  --action-primary:       var(--red-500);
+  --action-primary-hover: var(--red-600);
+  --action-primary-press: var(--red-700);
+  --focus-ring:           var(--red-400);
+
+  // --- Type ---------------------------------------------
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.375rem;
+  --text-xl:   1.75rem;
+  --text-2xl:  2.25rem;
+  --text-3xl:  3rem;
+  --text-4xl:  3.625rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --leading-mono: 1.55;
+
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.12em;
+
+  // --- Spacing (4px grid) -------------------------------
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  // --- Radii --------------------------------------------
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  // --- Shadows ------------------------------------------
+  --shadow-xs: 0 1px 2px rgba(20,24,27,0.06);
+  --shadow-sm: 0 1px 3px rgba(20,24,27,0.08), 0 1px 2px rgba(20,24,27,0.04);
+  --shadow-md: 0 4px 12px rgba(20,24,27,0.08), 0 2px 4px rgba(20,24,27,0.04);
+  --shadow-lg: 0 12px 32px rgba(20,24,27,0.12), 0 4px 8px rgba(20,24,27,0.05);
+  --shadow-terminal: 0 24px 60px rgba(20,24,27,0.28), 0 8px 16px rgba(20,24,27,0.16);
+
+  // --- Motion -------------------------------------------
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  // --- Layout -------------------------------------------
+  --container-wide: 1120px;
+  --container-prose: 720px;
+  --header-h: 64px;
+  --sidebar-w: 248px;
+}

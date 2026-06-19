@@ -1,0 +1,94 @@
+<!-- @dsCard group="Components" viewport="700x620" name="Core" subtitle="Button · Badge · Terminal · CommandLine · StatCard · Callout" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; padding: 28px; background: var(--surface-page); font-family: var(--font-body); color: var(--text-body); }
+  .wrap { display: flex; flex-direction: column; gap: 22px; max-width: 644px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sect { display: flex; flex-direction: column; gap: 10px; }
+  .lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+const { Button, Badge, Terminal, CommandLine, StatCard, Callout } = window.SnipDesignSystem_f68b89;
+
+function Demo() {
+  return (
+    <div className="wrap">
+      <div className="sect">
+        <div className="lbl">Button — variants & sizes</div>
+        <div className="row">
+          <Button variant="primary">Get started</Button>
+          <Button variant="secondary">/snip-gain</Button>
+          <Button variant="outline">Read the docs</Button>
+          <Button variant="ghost">Skip</Button>
+          <Button variant="primary" disabled>Disabled</Button>
+        </div>
+        <div className="row">
+          <Button size="sm" variant="outline">sm</Button>
+          <Button size="md" variant="outline">md</Button>
+          <Button size="lg" variant="primary">lg</Button>
+        </div>
+      </div>
+
+      <div className="sect">
+        <div className="lbl">Badge</div>
+        <div className="row">
+          <Badge variant="solid">~78% saved</Badge>
+          <Badge variant="accent">v0.3.0</Badge>
+          <Badge variant="success" dot>Edit-safe</Badge>
+          <Badge variant="info">read</Badge>
+          <Badge variant="neutral">29 langs</Badge>
+          <Badge variant="dark">Apache-2.0</Badge>
+        </div>
+      </div>
+
+      <div className="sect">
+        <div className="lbl">StatCard</div>
+        <div className="grid3">
+          <StatCard value="29" label="Languages" accent bar={1} footnote="Read · Edit-safe" />
+          <StatCard value="~80%" label="Grep reduction" bar={0.8} />
+          <StatCard value="<15ms" label="Hot path" align="center" />
+        </div>
+      </div>
+
+      <div className="sect">
+        <div className="lbl">CommandLine</div>
+        <CommandLine command="/plugin install snip@snip" prompt="›" />
+        <CommandLine command="/snip-gain" prompt="›" theme="paper" />
+      </div>
+
+      <div className="sect">
+        <div className="lbl">Terminal</div>
+        <Terminal title="claude — /snip-gain">
+{`snip — gain `}<span style={{color:"var(--slate-400)"}}>(NET)</span>{`
+Read     214 reads   `}<span style={{color:"var(--term-green)"}}>54.8K</span>{`  ~38%
+Grep     38 reads    `}<span style={{color:"var(--term-green)"}}>12.4K</span>{`  ~78%
+
+`}<span style={{color:"var(--term-green)"}}>{`███████████████░░░░░`}</span>{`  NET 75.5K`}
+        </Terminal>
+      </div>
+
+      <div className="sect">
+        <div className="lbl">Callout</div>
+        <Callout variant="tip" title="Zero markdown injected">snip compacts tool output through hooks — nothing is added to the model's context.</Callout>
+        <Callout variant="warning">Every hook exits 0 — if optimization fails, you get the original output unchanged.</Callout>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

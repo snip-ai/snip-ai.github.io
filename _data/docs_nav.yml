@@ -1,0 +1,40 @@
+# Documentation sidebar — sections → pages.
+# `url` is matched against each doc's output URL to highlight the active item,
+# and the flattened order drives the prev/next pager. A doc must appear here to
+# be reachable from the sidebar and the pager.
+- title: Getting started
+  items:
+    - title: Overview
+      url: /docs/overview/
+    - title: Installation
+      url: /docs/installation/
+    - title: Quick start
+      url: /docs/quick-start/
+    - title: Slash-commands
+      url: /docs/slash-commands/
+- title: Surfaces
+  items:
+    - title: Read
+      url: /docs/read/
+    - title: Bash
+      url: /docs/bash/
+    - title: Grep & Glob
+      url: /docs/grep-glob/
+- title: How it works
+  items:
+    - title: Architecture
+      url: /docs/architecture/
+    - title: Recoverable overflow
+      url: /docs/overflow/
+    - title: Measuring savings
+      url: /docs/measuring-savings/
+- title: Reference
+  items:
+    - title: Configuration
+      url: /docs/configuration/
+    - title: Custom specs & transforms
+      url: /docs/specs/
+    - title: Languages
+      url: /docs/languages/
+    - title: Troubleshooting & FAQ
+      url: /docs/troubleshooting/

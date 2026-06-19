@@ -1,0 +1,76 @@
+# ============================================================
+#  snip — site configuration  (snip-ai.github.io)
+#  User/org Pages site → served at the domain root (no baseurl)
+# ============================================================
+
+title: snip
+tagline: Unified token/context optimizer for Claude Code
+description: >-
+  snip is a unified token/context optimizer for Claude Code — one native Rust
+  binary, shipped as a Claude Code plugin, that compacts Read, Bash, Grep and
+  Glob output through hooks with zero markdown injected into the model's context.
+
+url: "https://snip-ai.github.io"
+baseurl: ""
+
+repository: snip-ai/snip
+github_repo_url: https://github.com/snip-ai/snip
+lang: en
+
+# --- Author / social --------------------------------------
+author:
+  name: Aymeric Pasco
+license: Apache-2.0
+version: "0.3.0"
+
+# --- Build --------------------------------------------------
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+encoding: utf-8
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+sass:
+  style: compressed
+  # `sass_dir` defaults to _sass
+
+# --- Plugins (all GitHub-Pages-safe) -----------------------
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# --- Collections -------------------------------------------
+collections:
+  docs:
+    output: true
+    permalink: /docs/:path/
+
+# --- Front-matter defaults ---------------------------------
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: docs
+    values:
+      layout: doc
+
+# --- Exclude from the build --------------------------------
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - README.md
+  - CLAUDE.md
+  - docker-compose.yml
+  - .github
+  - .claude
+  - LICENSE

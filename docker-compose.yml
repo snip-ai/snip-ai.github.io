@@ -1,0 +1,26 @@
+# Local preview only — NOT part of the GitHub Pages build.
+# Production is built natively by GitHub Actions (.github/workflows/pages.yml);
+# this just gives a zero-install local server on a machine without Ruby.
+#
+#   docker compose up        # → http://localhost:4000  (Ctrl-C to stop)
+#   docker compose down      # stop + remove the container
+#
+# First run pulls ruby:3.3 and resolves the Gemfile (a few minutes); gems are
+# cached in the `bundle` volume so later runs start fast. `--force_polling` is
+# required because file-change events don't cross a Windows bind mount.
+services:
+  site:
+    image: ruby:3.3
+    working_dir: /srv/site
+    ports:
+      - "4000:4000"     # the site
+      - "35729:35729"   # livereload
+    volumes:
+      - .:/srv/site             # the repo (live-edited from the host)
+      - bundle:/usr/local/bundle # gem cache, survives `down`
+    # Single line on purpose: a folded (>) block indents continuation lines, which
+    # YAML keeps as real newlines and bash then reads as command breaks.
+    command: bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --force_polling --livereload"
+
+volumes:
+  bundle:

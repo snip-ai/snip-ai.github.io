@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Slate & Ink" subtitle="Neutral scale — the claws & the terminal void" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-page); font-family: var(--font-mono); }
+  .row { display: flex; gap: 0; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .sw { flex: 1; height: 92px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+  .name { font-size: 10px; font-weight: 600; }
+  .hex { font-size: 9.5px; opacity: 0.75; }
+  .lite { color: var(--ink-900); }
+  .dark { color: var(--mist-50); }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="sw dark" style="background:var(--ink-900)"><span class="name">ink-900</span><span class="hex">#14181B</span></div>
+  <div class="sw dark" style="background:var(--ink-800)"><span class="name">ink-800</span><span class="hex">#1E2327</span></div>
+  <div class="sw dark" style="background:var(--ink-700)"><span class="name">ink-700</span><span class="hex">#2A3138</span></div>
+  <div class="sw dark" style="background:var(--slate-500)"><span class="name">slate-500</span><span class="hex">#566270</span></div>
+  <div class="sw lite" style="background:var(--slate-300)"><span class="name">slate-300</span><span class="hex">#A7B4C2</span></div>
+  <div class="sw lite" style="background:var(--slate-100)"><span class="name">slate-100</span><span class="hex">#E3EAF1</span></div>
+  <div class="sw lite" style="background:var(--mist-50);box-shadow:inset 0 0 0 1px var(--border-default)"><span class="name">mist-50</span><span class="hex">#EEF3F8</span></div>
+</div>
+</body>
+</html>

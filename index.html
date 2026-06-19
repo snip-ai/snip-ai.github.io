@@ -1,0 +1,141 @@
+---
+layout: home
+title: snip — unified token optimizer for Claude Code
+description: One native Rust binary, shipped as a Claude Code plugin, that compacts Read, Bash, Grep and Glob output through hooks with zero markdown injected.
+---
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero__badges">
+        <span class="badge badge--accent">v{{ site.version }}</span>
+        <span class="badge">{{ site.license }}</span>
+        <span class="badge badge--dark">Claude Code plugin</span>
+      </div>
+      <h1>Reclaim your<br><span class="accent">context window</span>.</h1>
+      <p class="hero__lead">
+        snip is a unified token optimizer for Claude Code — one native binary that
+        compacts <strong>Read, Bash, Grep &amp; Glob</strong> output through hooks,
+        with <strong>zero markdown injected</strong> into the model's context.
+      </p>
+      <div class="hero__install">
+        <div class="terminal terminal--flat">
+          <div class="terminal__bar"><span class="terminal__title">Claude Code</span></div>
+<pre class="terminal__body"><span class="t-cyan">/plugin</span> marketplace add snip-ai/snip
+<span class="t-cyan">/plugin</span> install snip@snip</pre>
+        </div>
+      </div>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="{{ '/docs/installation/' | relative_url }}">Get started</a>
+        <a class="btn btn--outline btn--lg" href="{{ '/docs/read/' | relative_url }}">Read the docs</a>
+      </div>
+    </div>
+
+    <div class="terminal terminal--lights">
+      <div class="terminal__bar">
+        <span class="terminal__lights"><span></span><span></span><span></span></span>
+        <span class="terminal__title">claude — /snip-gain</span>
+      </div>
+<pre class="terminal__body">snip — gain <span class="t-dim">(NET)</span>
+═══════════════════════════════════
+
+<span class="t-dim">Surface  Reads  Gross   Net     Reduction
+───────  ─────  ──────  ──────  ─────────</span>
+Read     214    61.2K   <span class="t-green">54.8K</span>   ~38%
+Grep     38     12.4K   <span class="t-green">12.4K</span>   ~78%
+Bash     52     9.1K    <span class="t-green">8.3K</span>    ~44%
+
+<span class="t-green">███████████████░░░░░</span>  NET 75.5K saved
+
+<span class="t-dim"># net = input saved − induced re-reads
+# directionally honest, not billing-exact</span></pre>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section">
+    <div class="section__head">
+      <div class="eyebrow">How it works</div>
+      <h2>Same signal. A fraction of the tokens.</h2>
+      <p class="section__intro">
+        On <strong>Read</strong>, snip strips comments via tree-sitter but keeps code
+        <strong>byte-identical</strong> — so the model reads less, and your Edits still
+        apply. On <strong>Grep</strong>, it rewrites repetitive output structurally.
+      </p>
+    </div>
+    <div class="beforeafter">
+      <div>
+        <div class="ba__head">
+          <span class="ba__label">Read · dispatcher.rs — before</span>
+          <span class="badge badge--dark">1496 tok</span>
+        </div>
+        <div class="terminal terminal--flat">
+          <div class="terminal__bar"><span class="terminal__title">read · raw</span></div>
+<pre class="terminal__body"><span class="t-del">// Build the registry once per run — one
+// Optimizer per active surface. Deps point
+// inward to domain; lookup stays O(1).</span>
+<span class="t-cyan">pub fn</span> build(s: Surface) -&gt; Registry {
+    <span class="t-cyan">let</span> specs = builtin::specs_for(s);
+    Registry::from_specs(specs)
+}</pre>
+        </div>
+      </div>
+      <div>
+        <div class="ba__head">
+          <span class="ba__label">Read · soft mode — after</span>
+          <span class="badge badge--solid">~46% off · Edit-safe</span>
+        </div>
+        <div class="terminal terminal--flat">
+          <div class="terminal__bar"><span class="terminal__title">read · snip</span></div>
+<pre class="terminal__body"><span class="t-cyan">pub fn</span> build(s: Surface) -&gt; Registry {
+    <span class="t-cyan">let</span> specs = builtin::specs_for(s);
+    Registry::from_specs(specs)
+}
+
+<span class="t-dim"># comments stripped, code byte-identical
+# edit-fix maps your old_string back to
+# real bytes — Edits apply unchanged</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section">
+    <div class="stat-grid">
+      {%- for s in site.data.stats -%}
+      <div class="stat{% if s.accent %} stat--accent{% endif %}">
+        <div class="stat__value">{{ s.value }}</div>
+        <div class="stat__label">{{ s.label }}</div>
+        {%- if s.bar and s.bar > 0 -%}
+        <div class="stat__bar"><span style="width: {{ s.bar }}%"></span></div>
+        {%- endif -%}
+        {%- if s.note -%}<div class="stat__note">{{ s.note }}</div>{%- endif -%}
+      </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <!-- SURFACES -->
+  <section class="section">
+    <div class="section__head">
+      <div class="eyebrow">One framework, every surface</div>
+      <h2>Four token-heavy surfaces. One optimizer.</h2>
+    </div>
+    <div class="surface-grid">
+      {%- for s in site.data.surfaces -%}
+      <div class="card">
+        <div class="surface__head">
+          <span class="surface__name">{{ s.name }}</span>
+          <span class="badge">{{ s.hook }}</span>
+          <span class="badge badge--accent">{{ s.optimizer }}</span>
+        </div>
+        <p class="surface__desc">{{ s.desc }}</p>
+      </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+</div>

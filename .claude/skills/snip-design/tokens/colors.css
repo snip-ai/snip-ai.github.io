@@ -1,0 +1,78 @@
+/* ============================================================
+   snip — Color tokens
+   Palette derived from the pixel-crab logo: crab red + slate
+   claws + pale mist, extended with a terminal/ASCII accent set.
+   ============================================================ */
+
+:root {
+  /* --- Brand: crab red ---------------------------------- */
+  --red-50:  #FFF1EE;
+  --red-100: #FFE0DB;
+  --red-200: #FFC2B8;
+  --red-300: #FF7D6E;   /* coral highlight (logo eye-ring) */
+  --red-400: #FF5A4C;
+  --red-500: #E5392E;   /* PRIMARY — crab shell */
+  --red-600: #B3271D;   /* shell shadow */
+  --red-700: #8F1D15;
+  --red-900: #5E130E;   /* deepest shell shadow */
+
+  /* --- Neutral: slate (the claws) ----------------------- */
+  --ink-900: #14181B;   /* deepest — terminal void */
+  --ink-800: #1E2327;   /* terminal surface */
+  --ink-700: #2A3138;   /* raised terminal / code chrome */
+  --ink-600: #3A434C;   /* borders on dark */
+  --slate-500: #566270; /* base slate (logo claw) */
+  --slate-400: #6F7D8C;
+  --slate-300: #A7B4C2; /* light claw */
+  --slate-200: #C9D3DD;
+  --slate-100: #E3EAF1;
+  --mist-50:  #EEF3F8;  /* pale blue-white (logo highlight) */
+  --paper:    #FBFCFD;
+  --white:    #FFFFFF;
+
+  /* --- Terminal / ASCII dashboard accents --------------- */
+  --term-green: #4ECB71; /* savings, pass, ▇ bars */
+  --term-amber: #E5B95A; /* warnings, partial */
+  --term-cyan:  #5FB8C9; /* info, links in TUI */
+  --term-violet:#9A8CE0; /* sparkline secondary */
+
+  /* --- Semantic: surfaces ------------------------------- */
+  --surface-page:      var(--paper);
+  --surface-raised:    var(--white);
+  --surface-sunken:    var(--mist-50);
+  --surface-card:      var(--white);
+  --surface-terminal:  var(--ink-800);
+  --surface-terminal-deep: var(--ink-900);
+  --surface-code:      var(--ink-800);
+  --surface-inverse:   var(--ink-900);
+
+  /* --- Semantic: text ----------------------------------- */
+  --text-strong:   var(--ink-900);
+  --text-body:     var(--slate-500);
+  --text-muted:    var(--slate-400);
+  --text-faint:    var(--slate-300);
+  --text-on-dark:  var(--mist-50);
+  --text-on-dark-muted: var(--slate-300);
+  --text-accent:   var(--red-500);
+  --text-link:     var(--red-600);
+
+  /* --- Semantic: borders / lines ------------------------ */
+  --border-subtle: var(--slate-100);
+  --border-default:var(--slate-200);
+  --border-strong: var(--slate-300);
+  --border-dark:   var(--ink-600);
+  --border-accent: var(--red-500);
+
+  /* --- Semantic: interactive ---------------------------- */
+  --action-primary:        var(--red-500);
+  --action-primary-hover:  var(--red-600);
+  --action-primary-press:  var(--red-700);
+  --action-primary-text:   var(--white);
+  --focus-ring:            var(--red-400);
+
+  /* --- Semantic: status --------------------------------- */
+  --status-success: var(--term-green);
+  --status-warning: var(--term-amber);
+  --status-info:    var(--term-cyan);
+  --status-danger:  var(--red-500);
+}

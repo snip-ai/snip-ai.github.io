@@ -1,0 +1,11 @@
+/* ============================================================
+   snip — Webfonts
+   Loaded from Google Fonts. SUBSTITUTION NOTE: the snip repo
+   ships no custom typeface, so these are chosen matches —
+   JetBrains Mono mirrors the terminal/code voice, Space Grotesk
+   gives headings a technical-geometric edge, IBM Plex Sans is a
+   neutral developer-friendly body. Swap freely if brand fonts
+   are provided.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");

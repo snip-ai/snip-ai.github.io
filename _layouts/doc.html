@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%} Flatten the nav into an ordered "url|title" list for prev/next {%- endcomment -%}
+{%- capture flatstr -%}
+  {%- for group in site.data.docs_nav -%}
+    {%- for item in group.items -%}{{ item.url }}|{{ item.title }};;{%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign flat = flatstr | strip | split: ";;" -%}
+{%- assign idx = -1 -%}
+{%- for entry in flat -%}
+  {%- assign parts = entry | split: "|" -%}
+  {%- if parts[0] == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="docs">
+  <aside class="docs-sidebar">
+    <nav aria-label="Documentation">
+      {%- for group in site.data.docs_nav -%}
+      <div class="docs-sidebar__group">
+        <div class="docs-sidebar__title">{{ group.title }}</div>
+        <div class="docs-sidebar__links">
+          {%- for item in group.items -%}
+          <a href="{{ item.url | relative_url }}" {% if item.url == page.url %}class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endfor -%}
+    </nav>
+  </aside>
+
+  <div class="docs-content">
+    {%- if page.badges -%}
+    <div class="docs-content__meta">
+      {%- for b in page.badges -%}
+      <span class="badge badge--{{ b.variant | default: 'neutral' }}">{% if b.dot %}<span class="badge__dot"></span>{% endif %}{{ b.text }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    <article class="prose">
+      <h2>{{ page.title }}</h2>
+      {{ content }}
+    </article>
+
+    <nav class="docs-pager" aria-label="Pagination">
+      {%- if idx > 0 -%}
+        {%- assign previdx = idx | minus: 1 -%}
+        {%- assign prev = flat[previdx] | split: "|" -%}
+        <a class="prev" href="{{ prev[0] | relative_url }}">← {{ prev[1] }}</a>
+      {%- endif -%}
+      {%- assign last = flat.size | minus: 1 -%}
+      {%- if idx >= 0 and idx < last -%}
+        {%- assign nextidx = idx | plus: 1 -%}
+        {%- assign nxt = flat[nextidx] | split: "|" -%}
+        <a class="next" href="{{ nxt[0] | relative_url }}">{{ nxt[1] }} →</a>
+      {%- endif -%}
+    </nav>
+  </div>
+</div>

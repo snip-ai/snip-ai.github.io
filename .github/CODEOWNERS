@@ -1,0 +1,4 @@
+# Code owners for snip-ai.github.io.
+# The owner is a required reviewer on pull requests to a protected branch.
+# (Branch protection: PRs require an approving review from a code owner.)
+* @AymericP

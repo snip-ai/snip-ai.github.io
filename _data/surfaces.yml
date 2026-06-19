@@ -1,0 +1,25 @@
+# The four token-heavy surfaces snip optimizes.
+- name: Read
+  hook: PostToolUse
+  optimizer: read
+  desc: >-
+    AST comment-strip across 29 languages. soft = byte-identical; medium / high
+    collapse code. Edit-safe.
+- name: Bash
+  hook: PreToolUse
+  optimizer: command
+  desc: >-
+    Segments POSIX lines, rewrites via sentinels, injects structured flags.
+    base · git · per-language catalog.
+- name: Grep
+  hook: PostToolUse
+  optimizer: search
+  desc: >-
+    Groups matches by file & directory, dedupes, then truncates — declarative,
+    no regex.
+- name: Glob
+  hook: PostToolUse
+  optimizer: search
+  desc: >-
+    Collapses the filenames path array, grouped by directory via the auto group
+    key.
